@@ -1,24 +1,67 @@
-﻿namespace HelloWorld
+﻿using HelloWorld.Models;
+using HelloWorld.Pages;
+
+namespace HelloWorld
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        List<Utenti> utenti =
+        [
+            new Utenti { Nome = "Marco", Password = "1234" },
+            new Utenti { Nome = "Luca", Password = "5678" },
+            new Utenti { Nome = "Giulia", Password = "abcd" },
+            new Utenti { Nome = "Sara", Password = "efgh" }
+        ];
+
+
+        string nomeCorretto = "Marco";
+        string passwordCorretta = "1234";
+
+        private async void btnSalva_Clicked(object sender, EventArgs e)
         {
-            count++;
+            string nome = _nome.Text;
+            string password = _password.Text;
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+            // Controllo campi vuoti
+            if (string.IsNullOrWhiteSpace(nome) || string.IsNullOrWhiteSpace(password))
+            {
+                await DisplayAlert("⚠️ Attenzione", "Inserisci nome e password", "OK");
+                return;
+            }
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            // Controllo credenziali
+            //if (_nome.Text != nomeCorretto || nome != password)
+            //{
+            //    await DisplayAlert("Errore", "Nome o password errati", "Riprova");
+            //    return;
+            //}
+
+            // fverifica dell'utente
+            var ut = utenti.FirstOrDefault(u => u.Nome == nome && u.Password == password);
+
+            if (ut is null)
+            {
+                await DisplayAlert("⛔Errore", "Credenziali errate", "Riprova!");
+                return;
+            }
+
+            // Login corretto
+            //string nome = _nome.Text;
+
+            // Login Ok 
+            await DisplayAlert("✅ Benvenuto", $"Nel sistema scolastico {nome}", "OK");
+
+            await Navigation.PushAsync(new HomePage());
+        }
+
+        private void btnHome_Clicked(object sender, EventArgs e)
+        {
+            Navigation.PushAsync(new HomePage());
         }
     }
 }

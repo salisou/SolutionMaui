@@ -1,0 +1,53 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HelloWorld.Pages.HomePage"
+             Title="Home Page">
+
+    <VerticalStackLayout>
+
+        <Grid RowDefinitions="*,*"
+              ColumnDefinitions="*,*"
+              RowSpacing="20"
+              ColumnSpacing="20"
+              Padding="30">
+
+            <VerticalStackLayout Grid.Row="0" Grid.Column="0" HorizontalOptions="Center">
+
+                <Button ImageSource="to_do.png"
+                        HeightRequest="120"
+                        WidthRequest="120"
+                        CornerRadius="60"
+                        Clicked="visualizzaTascker_Clicked"/>
+
+                <Label Text="ToDo List"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Gestisci le tue attività"
+                       FontSize="12"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="0" Grid.Column="1" HorizontalOptions="Center">
+
+                <Button ImageSource="image.png"
+                        HeightRequest="120"
+                        WidthRequest="120"
+                        CornerRadius="60"
+                        Clicked="visualizzaGestimImg_Clicked"/>
+
+                <Label Text="Immagini"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Gestisci le tue foto"
+                       FontSize="12"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>
