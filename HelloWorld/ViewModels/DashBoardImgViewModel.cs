@@ -18,20 +18,35 @@ namespace HelloWorld.ViewModels
             {
                 new() {
                     Name = "Marco Rossi",
-                    ProfileName = "dotnet_bot.png",
+                    ProfileName = "image1",
                     Nophotos = 5
                 },
                 new() {
                     Name = "Luca Bianchi",
-                    ProfileName = "dotnet_bot.png",
+                    ProfileName = "image2.png",
                     Nophotos = 3
                 },
 
                 new() {
                     Name = "Giulia Verdi",
-                    ProfileName = "dotnet_bot.png",
+                    ProfileName = "image3.png",
                     Nophotos = 8
-                }
+                },
+                new() {
+                    Name = "Francesca Neri",
+                    ProfileName = "image4.png",
+                    Nophotos = 2
+                },
+                new() {
+                    Name = "Alessandro Russo",
+                    ProfileName = "image5.png",
+                    Nophotos = 6
+                },
+                new() {
+                    Name = "Sofia Ferrari",
+                    ProfileName = "image6.png",
+                    Nophotos = 4
+                },
             };
 
             GenerateImages = new ObservableCollection<GenerateImage>()
@@ -39,25 +54,30 @@ namespace HelloWorld.ViewModels
                  new() {
                     KeyWords = new List<string> { "nature", "mountains", "sunset" },
                     MainKeyWord = "nature",
-                    ImagePath = "nature_mountains_sunset.jpg",
+                    ImagePath = "image1",
                  },
 
                 new() {
                     KeyWords = new List<string> { "city", "night", "lights" },
                     MainKeyWord = "city",
-                    ImagePath = "city_night_lights.jpg",
+                    ImagePath = "image2",
                 },
 
                 new() {
                     KeyWords = new List<string> { "ocean", "beach", "sunrise" },
                     MainKeyWord = "ocean",
-                    ImagePath = "ocean_beach_sunrise.jpg",
+                    ImagePath = "image3",
                 },
 
                 new() {
                     KeyWords = new List<string> { "forest", "trees", "fog" },
                     MainKeyWord = "forest",
-                    ImagePath = "forest_trees_fog.jpg",
+                    ImagePath = "image4",
+                },
+                new() {
+                    KeyWords = new List<string> { "desert", "sand", "dunes" },
+                    MainKeyWord = "desert",
+                    ImagePath = "image5",
                 }
             };
         }
